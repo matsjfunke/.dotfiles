@@ -132,7 +132,8 @@
       "linear"
       "slack"
       "spotify"
-      "teleport-suite" # official signed pkg: tsh, tctl, tbot, teleport (keep major in sync with teleport.langdock.dev, currently 18)
+      # "teleport-suite" installed manually from cdn.teleport.dev (18.11.13) because Homebrew only ships 19 and teleport.langdock.dev is on 18. Re-add once the cluster is on 19.
+      "chatgpt"
     ];
   };
 
