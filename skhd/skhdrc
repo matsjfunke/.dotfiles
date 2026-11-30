@@ -2,8 +2,9 @@
 # Syntax: <mods> - <key> : <command>   https://github.com/koekeishiya/skhd
 
 # --- App launchers (Ctrl + key) ---
-# 0x21 = Ü key on the German layout
-ctrl - 0x21 : open -a 'Langdock'
+# 0x21 = Ü key on the German layout. Open Langdock by bundle ID: the name
+# 'Langdock' also matches the hidden camera helper inside Langdock.app.
+ctrl - 0x21 : open -b com.langdock.desktop
 ctrl - p    : open -a 'Google Chrome'
 ctrl - o    : open -a 'Linear'
 ctrl - i    : open -a 'Slack'
