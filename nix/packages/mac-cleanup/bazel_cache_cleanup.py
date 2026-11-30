@@ -67,9 +67,20 @@ def registered_worktrees(workspace):
     registered = set()
     for repo in repos:
         output = command(["/usr/bin/git", "-C", str(repo), "worktree", "list", "--porcelain", "-z"])
-        for field in output.split("\0"):
-            if field.startswith("worktree "):
-                registered.add(Path(field[9:]).resolve())
+        for stanza in output.split("\0\0"):
+            fields = [f for f in stanza.split("\0") if f]
+            if not fields:
+                continue
+            worktree = next((f[9:] for f in fields if f.startswith("worktree ")), None)
+            if worktree is None:
+                continue
+            # Treat unlocked prunable entries (directory already gone without `git worktree prune`)
+            # as no longer registered; locked worktrees remain protected.
+            prunable = any(f == "prunable" or f.startswith("prunable ") for f in fields)
+            locked = any(f == "locked" or f.startswith("locked ") for f in fields)
+            if prunable and not locked:
+                continue
+            registered.add(Path(worktree).resolve())
     return registered
 
 
