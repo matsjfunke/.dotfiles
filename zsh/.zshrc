@@ -150,8 +150,11 @@ alias pip="pip3.13"
 alias icloud="cd ~/Library/Mobile\ Documents/com~apple~CloudDocs/"
 # alias ls="colorls" # requires sudo gem install colorls 
 alias tree="tree -I 'env|venv|node_modules|__pycache__'"
-alias ngrok-3333="ngrok http --domain=optimal-meet-scorpion.ngrok-free.app 3333"
-alias ngrok-3000="ngrok http --domain=optimal-meet-scorpion.ngrok-free.app 3000"
+# Cloudflare tunnel "dev" -> https://tunnel.matsjfunke.com. Setup per Mac:
+#   cloudflared tunnel login  # pick matsjfunke.com
+#   cloudflared tunnel token --cred-file ~/.cloudflared/$(cloudflared tunnel list -n dev -o json | jq -r '.[0].id').json dev
+alias tunnel-3000="cloudflared tunnel run --url http://localhost:3000 dev"
+alias tunnel-3333="cloudflared tunnel run --url http://localhost:3333 dev"
 alias dp="doppler secrets set --config dev_mats"
 alias dps="doppler secrets --config dev_mats"
 alias bnix="sudo darwin-rebuild build --option accept-flake-config true --flake ~/.dotfiles/nix#\$USER"

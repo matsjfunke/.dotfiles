@@ -41,7 +41,6 @@
             nixpkgs.overlays = [ (final: prev: { llm-agents = llm-agents.packages.${system}; }) ];
 
             nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (nixpkgs.lib.getName pkg) [
-              "ngrok"
               "terraform"
               "claude-code"
             ];
