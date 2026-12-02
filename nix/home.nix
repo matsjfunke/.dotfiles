@@ -71,7 +71,11 @@ in
       vim = "nvim";
       pip = "pip3.13";
       icloud = "cd ~/Library/Mobile\\ Documents/com~apple~CloudDocs/";
-      ngrok-3333 = "ngrok http --domain=optimal-meet-scorpion.ngrok-free.app 3333";
+      # Cloudflare tunnel "dev" -> https://tunnel.matsjfunke.com. Setup per Mac:
+      #   cloudflared tunnel login  # pick matsjfunke.com
+      #   cloudflared tunnel token --cred-file ~/.cloudflared/$(cloudflared tunnel list -n dev -o json | jq -r '.[0].id').json dev
+      tunnel-3000 = "cloudflared tunnel run --url http://localhost:3000 dev";
+      tunnel-3333 = "cloudflared tunnel run --url http://localhost:3333 dev";
       bnix = "sudo darwin-rebuild build --option accept-flake-config true --flake ~/.dotfiles/nix#$USER";
       rbnix = "sudo darwin-rebuild switch --option accept-flake-config true --flake ~/.dotfiles/nix#$USER";
       whosonwifi = ''nmap -sn $(ipconfig getifaddr en0 | sed "s/[0-9]*$/0\/24/")'';
@@ -152,7 +156,7 @@ in
     nixd # Nix LSP (used by Cursor's nix-ide extension)
     bazel-buildtools # buildifier/buildozer (used by Cursor's Bazel extension)
     nodejs_22
-    ngrok
+    cloudflared
     terraform
     terragrunt
     nixfmt
