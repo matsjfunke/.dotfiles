@@ -105,3 +105,8 @@ This README provides an overview of the plugins used in this Neovim configuratio
 - **Function**: File Tree Explorer
 - **Usage**:
   - Toggle the file tree with a `<C-s>`
+
+### 13. markview-nvim.lua
+
+- **Function**: Renders Markdown inline by default.
+- **Usage**: In a Markdown file, press `<leader>mr` (Space, m, r) in normal mode to toggle rendering.
