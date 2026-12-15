@@ -8,7 +8,4 @@ __pycache__/
 .luarc.json
 
 node_modules/
-
-skills/ldpr/
-skills/local-db-query/
-skills/.system/
+artifacts/
