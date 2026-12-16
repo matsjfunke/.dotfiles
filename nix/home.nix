@@ -126,9 +126,6 @@ in
     ".docker/daemon.json" = mkLink "${dotfilesDir}/docker/daemon.json";
     ".config/skhd/skhdrc" = mkLink "${dotfilesDir}/skhd/skhdrc";
     "Library/Application Support/com.mitchellh.ghostty/config" = mkLink "${dotfilesDir}/ghostty/config";
-    ".cursor/skills" = mkLink "${dotfilesDir}/skills";
-    ".claude/skills" = mkLink "${dotfilesDir}/skills";
-    ".codex/skills" = mkLink "${dotfilesDir}/skills";
   };
 
   # CLI tools (cross-platform, managed by Nix)
